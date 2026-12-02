@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rivalead.api/rivalead",
+  "title": "Rivalead",
+  "description": "Track competitor pricing and product changes, compare positioning, and prepare sales battlecards.",
+  "version": "1.2.0",
+  "websiteUrl": "https://rivalead.com/integrations/mcp-server",
+  "repository": {
+    "url": "https://github.com/imiraoui/rivalead-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rivalead.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Enter Bearer followed by a space and your Rivalead workspace token.",
+          "isSecret": true,
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}

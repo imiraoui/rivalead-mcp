@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rivalead": {
+      "url": "https://rivalead.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RIVALEAD_MCP_TOKEN}"
+      }
+    }
+  }
+}
