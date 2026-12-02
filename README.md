@@ -13,3 +13,7 @@ The server offers tools to read competitor changes, inspect the evidence, compar
 MCP access is available on every plan. Plan limits apply to the underlying features. Rivalead hosts the service. This repository provides public setup documentation.
 
 [Setup for individual MCP clients](https://rivalead.com/integrations/mcp-server) · [Workspace settings](https://rivalead.com/app/settings#mcp)
+
+## License
+
+The [MIT license](LICENSE) covers the setup files and documentation in this repository. Rivalead retains its separate terms for the hosted service and workspace data.
