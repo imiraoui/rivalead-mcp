@@ -2,6 +2,12 @@
 
 Ask which pricing pages changed this week, compare a competitor's positioning, or prepare a sales battlecard using the evidence in your Rivalead workspace.
 
+## Choose competitors and set up tracking
+
+The [Rivalead agent skill](skills/rivalead/SKILL.md) helps you choose competitors, decide which changes to track, and take that watchlist through signup. It also reads published pricing and product changes without an account.
+
+Install the skill on its own with `npx skills add https://rivalead.com --skill rivalead`. The Gemini CLI extension also includes it.
+
 ## Connect your workspace
 
 1. In Rivalead settings, open **AI assistants (MCP)** and create a token. Choose read-only access for research.
