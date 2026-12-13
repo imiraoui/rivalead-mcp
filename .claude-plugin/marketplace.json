@@ -1,0 +1,14 @@
+{
+  "name": "rivalead",
+  "description": "Rivalead competitor intelligence for Claude Code.",
+  "owner": {
+    "name": "Rivalead"
+  },
+  "plugins": [
+    {
+      "name": "rivalead",
+      "source": "./",
+      "description": "Find any company's competitors, compare their pricing, and track competitor changes. No account needed to start."
+    }
+  ]
+}

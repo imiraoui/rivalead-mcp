@@ -1,0 +1,24 @@
+{
+  "name": "rivalead",
+  "version": "1.3.0",
+  "description": "Competitor intelligence for your agent: find any company's competitors, compare their pricing, and track pricing and product changes.",
+  "author": {
+    "name": "Rivalead"
+  },
+  "homepage": "https://rivalead.com/integrations/mcp-server",
+  "repository": "https://github.com/imiraoui/rivalead-mcp",
+  "license": "MIT",
+  "keywords": [
+    "competitive-intelligence",
+    "pricing",
+    "competitors",
+    "sales",
+    "battlecards"
+  ],
+  "network": {
+    "hosts": [
+      "rivalead.com"
+    ]
+  },
+  "privacyPolicyUrl": "https://rivalead.com/privacy"
+}

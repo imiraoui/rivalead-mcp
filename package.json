@@ -1,0 +1,30 @@
+{
+  "name": "rivalead",
+  "version": "1.0.0",
+  "description": "Connect Rivalead competitor intelligence to Claude Code, Codex, Cursor, VS Code, Windsurf and Gemini CLI in one command.",
+  "bin": {
+    "rivalead": "cli/rivalead.js"
+  },
+  "files": [
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "codex",
+    "cursor",
+    "competitive-intelligence",
+    "pricing",
+    "competitors"
+  ],
+  "homepage": "https://rivalead.com/integrations/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imiraoui/rivalead-mcp.git"
+  },
+  "license": "MIT"
+}

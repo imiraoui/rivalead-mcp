@@ -1,21 +1,9 @@
 {
   "name": "rivalead",
   "version": "1.3.0",
-  "description": "Track competitor pricing and product changes, compare positioning, and prepare sales battlecards.",
+  "description": "Find any company's competitors, compare their pricing, and track competitor changes. No token to copy.",
   "mcpServers": {
-    "rivalead": {
-      "httpUrl": "https://rivalead.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${RIVALEAD_MCP_TOKEN}"
-      }
-    }
-  },
-  "settings": [
-    {
-      "name": "Rivalead workspace token",
-      "description": "Create a token in Rivalead Settings → AI assistants (MCP).",
-      "envVar": "RIVALEAD_MCP_TOKEN",
-      "sensitive": true
-    }
-  ]
+    "rivalead-free": { "httpUrl": "https://rivalead.com/mcp/free" },
+    "rivalead": { "httpUrl": "https://rivalead.com/mcp" }
+  }
 }

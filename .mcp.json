@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "rivalead-free": { "type": "http", "url": "https://rivalead.com/mcp/free" },
+    "rivalead": { "type": "http", "url": "https://rivalead.com/mcp" }
+  }
+}

@@ -1,31 +1,67 @@
 # Rivalead MCP
 
-Ask which pricing pages changed this week, compare a competitor's positioning, or prepare a sales battlecard using the evidence in your Rivalead workspace.
+Competitor intelligence for your AI agent. Ask who competes with any company, compare their pricing with yours, audit your /vs pages, and track pricing and product changes, with sources.
 
-## Choose competitors and set up tracking
+## One command
 
-The [Rivalead agent skill](skills/rivalead/SKILL.md) helps you choose competitors, decide which changes to track, and take that watchlist through signup. It also reads published pricing and product changes without an account.
+```bash
+npx rivalead
+```
 
-Install the skill on its own with `npx skills add https://rivalead.com --skill rivalead`. The Gemini CLI extension also includes it.
+This finds Claude Code, Codex, Cursor, VS Code, Windsurf and Gemini CLI on your machine and connects two servers:
 
-## Connect your workspace
+| Server | URL | Account |
+| --- | --- | --- |
+| `rivalead-free` | `https://rivalead.com/mcp/free` | None. Works right away. |
+| `rivalead` | `https://rivalead.com/mcp` | Browser sign-in (OAuth) on first use. New emails get a free account. |
 
-1. In Rivalead settings, open **AI assistants (MCP)** and create a token. Choose read-only access for research.
-2. Configure a Streamable HTTP server at `https://rivalead.com/mcp`. In the Authorization header, enter the word Bearer, a space, and the token.
-3. Ask your assistant which competitors you track. The `list_competitors` tool returns an empty list when you have yet to add a competitor.
+You don't copy a token. The installer backs up config files before changing them. Options: `--free` (only the no-account server), `--dry-run`, `--remove`.
 
-The server offers tools to read competitor changes, inspect the evidence, compare pricing and prepare a briefing. Enabling actions on a token also permits workspace changes such as creating watches, saving competitor facts and sharing battlecards. Live competitor questions and response drafts each cost one Research Credit. You can revoke each token in settings.
+Then ask: *"Use Rivalead to find linear.app's competitors and compare their pricing."*
 
-MCP access is available on every plan. Plan limits apply to the underlying features. Rivalead hosts the service. This repository provides public setup documentation.
+## Other ways to install
 
-[Setup for individual MCP clients](https://rivalead.com/integrations/mcp-server) · [Workspace settings](https://rivalead.com/app/settings#mcp)
+**Claude Code plugin**
 
-## Kiro
+```
+/plugin marketplace add imiraoui/rivalead-mcp
+/plugin install rivalead@rivalead
+```
 
-Set `RIVALEAD_MCP_TOKEN` in the environment used by Kiro and approve that variable when Kiro asks. [Add Rivalead to Kiro](https://kiro.dev/launch/mcp/add?name=rivalead&config=%7B%22url%22%3A%22https%3A%2F%2Frivalead.com%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer+%24%7BRIVALEAD_MCP_TOKEN%7D%22%7D%7D).
+**Claude Code CLI**
 
-[Privacy policy](https://rivalead.com/privacy) · [Setup support](https://github.com/imiraoui/rivalead-mcp/issues) · [Report a security issue privately](https://github.com/imiraoui/rivalead-mcp/security/advisories/new)
+```bash
+claude mcp add --transport http rivalead-free https://rivalead.com/mcp/free
+claude mcp add --transport http rivalead https://rivalead.com/mcp
+```
+
+**Agent skill (any agent that supports skills)**
+
+```bash
+npx skills add imiraoui/rivalead-mcp
+# or: npx skills add https://rivalead.com --skill rivalead
+```
+
+The skill helps the agent choose competitors, decide which changes to track, and take that watchlist through signup. It also reads published pricing and product changes without an account.
+
+**Cursor:** add this to `~/.cursor/mcp.json`. **Gemini CLI:** `gemini extensions install https://github.com/imiraoui/rivalead-mcp`.
+
+```json
+{ "mcpServers": { "rivalead-free": { "url": "https://rivalead.com/mcp/free" }, "rivalead": { "url": "https://rivalead.com/mcp" } } }
+```
+
+**Claude.ai and ChatGPT:** add `https://rivalead.com/mcp` as a custom connector.
+
+**Kiro, or a client without OAuth:** create a token in Rivalead settings under **AI assistants (MCP)** and send it as `Authorization: Bearer <token>`.
+
+## What the tools do
+
+`rivalead-free`: find competitors, compare pricing, tear down a website, check a /vs page, watch for pricing changes, search the SaaS market database, ads and leaderboards.
+
+`rivalead` (your workspace): the competitors you track, their changes and evidence, pricing comparisons, briefings and battlecards. With actions enabled it can also create watches, save competitor facts and share battlecards.
+
+[Setup for every MCP client](https://rivalead.com/integrations/mcp-server) · [Workspace settings](https://rivalead.com/app/settings#mcp) · [Privacy policy](https://rivalead.com/privacy) · [Setup support](https://github.com/imiraoui/rivalead-mcp/issues) · [Report a security issue privately](https://github.com/imiraoui/rivalead-mcp/security/advisories/new)
 
 ## License
 
-The [MIT license](LICENSE) covers the setup files and documentation in this repository. Rivalead retains its separate terms for the hosted service and workspace data.
+The [MIT license](LICENSE) covers the installer, setup files and documentation in this repository. Rivalead retains its separate terms for the hosted service and workspace data.

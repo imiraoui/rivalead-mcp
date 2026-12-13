@@ -1,7 +1,7 @@
 {
   "name": "rivalead",
   "version": "1.3.0",
-  "description": "Track competitor pricing and product changes, compare positioning, and prepare sales battlecards.",
+  "description": "Find any company's competitors, compare their pricing, and track competitor changes. No token to copy.",
   "author": {
     "name": "Rivalead"
   },
@@ -12,18 +12,5 @@
     "sales",
     "pricing"
   ],
-  "mcpServers": "mcp.json",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "RIVALEAD_MCP_TOKEN": {
-        "type": "string",
-        "title": "Rivalead workspace token",
-        "description": "Create a token in workspace settings under AI assistants (MCP)."
-      }
-    },
-    "required": [
-      "RIVALEAD_MCP_TOKEN"
-    ]
-  }
+  "mcpServers": "mcp.json"
 }

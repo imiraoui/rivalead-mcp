@@ -1,10 +1,6 @@
 {
   "mcpServers": {
-    "rivalead": {
-      "url": "https://rivalead.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${RIVALEAD_MCP_TOKEN}"
-      }
-    }
+    "rivalead-free": { "url": "https://rivalead.com/mcp/free" },
+    "rivalead": { "url": "https://rivalead.com/mcp" }
   }
 }
