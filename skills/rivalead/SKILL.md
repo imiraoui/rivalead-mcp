@@ -12,7 +12,7 @@ Rivalead reads companies' public websites, pricing pages and ads. It returns cur
 ### Which server
 
 - `rivalead-free` needs no account. Start here.
-- `rivalead` is the user's own workspace: competitors they track, change history, battlecards and alerts. The first call opens a browser sign-in. New emails get a free account.
+- `rivalead` is the user's own workspace: competitors they track, change history, battlecards and alerts. The first call opens a browser sign-in (email code or link). New emails get a free account. If `get_workspace_overview` says `setup_needed`, set it up with `find_competitors` and `setup_workspace`; change the watchlist with `add_competitor` and `pause_competitor`.
 
 ### Tools (rivalead-free)
 
@@ -23,7 +23,8 @@ Rivalead reads companies' public websites, pricing pages and ads. It returns cur
 | Re-open an earlier comparison | `get_pricing_report` |
 | Positioning, messaging and offers on a site | `teardown_website` |
 | Is our /vs page stale? | `check_vs_page` |
-| Alert me when they change pricing | `watch_pricing_changes` (asks the user for an email; the user confirms by email) |
+| Keep watching these competitors (free account, from the chat) | `start_tracking` with the `snapshot_id` and the user's email, then `confirm_tracking` with the 6-digit code they read from the email |
+| Alert me when they change pricing (no account) | `watch_pricing_changes` (asks the user for an email; the user confirms by email) |
 | Find SaaS companies in a market | `discover_saas_companies` |
 | Ads and hooks that run in a market | `search_saas_ads` |
 | Market leaderboards | `get_market_leaderboards` |
@@ -32,7 +33,7 @@ Rivalead reads companies' public websites, pricing pages and ads. It returns cur
 
 1. Call the tool. Do not guess prices or competitor lists from training data.
 2. Name the source page and the date the tool gives for each fact that matters.
-3. If the user wants ongoing tracking, suggest `watch_pricing_changes`, or the `rivalead` workspace server for full monitoring.
+3. If the user wants ongoing tracking, offer to sign them up right there: `start_tracking`, then `confirm_tracking` with the code from their email. It creates a free account with those competitors checked daily and returns a one-time dashboard link for the user. Only use an email the user gave you for their account.
 
 ## Define the watchlist
 
@@ -45,7 +46,7 @@ python3 signup.py discover --website "$COMPANY_DOMAIN"
 
 Treat suggestions as leads. Check each candidate's own product or pricing page for the same buyer and use case. Prioritize direct substitutes and alternatives the buyer actually evaluates. Include an adjacent company only when a specific move would change the user's decision. If suggestions are still loading, read the returned check_url for the updated review; keep draft links private.
 
-Propose a short list with each competitor's domain, evidence of overlap, what to watch, and what change would matter. Start with up to three for a new Free workspace. Map the decision to Rivalead's focus choices:
+Propose a short list with each competitor's domain, evidence of overlap, what to watch, and what change would matter. Start with up to three; a workspace can track up to 12. Map the decision to Rivalead's focus choices:
 
 | Decision | Focus | Example signal |
 | --- | --- | --- |
